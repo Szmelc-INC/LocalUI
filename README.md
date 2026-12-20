@@ -158,7 +158,7 @@ Create `config/ui.json` following the structure below. Each element describes a 
 
 ```sh
 curl -fsSL https://szmelc-inc.github.io/SAUR/add | sudo bash   # once: adds [saur] to pacman.conf
-sudo pacman -S localui-git
+sudo pacman -S localui
 ```
 
 **Nix**:

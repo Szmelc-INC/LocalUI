@@ -1,7 +1,7 @@
 # Maintainer: SilverX <serainox@gmail.com>
-pkgname=localui-git
+pkgname=localui
 _repo=LocalUI
-pkgver=r0.0000000
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="Tiny PHP/JS local web UI that renders controls from JSON config and drives the OS via shell"
 arch=('any')
@@ -12,16 +12,16 @@ makedepends=('git')
 optdepends=('xdg-utils: localui --open'
             'chromium: browser/webkiosk.sh kiosk mode'
             'firefox: browser/webkiosk.sh kiosk mode')
-provides=('localui')
-conflicts=('localui')
+conflicts=('localui-git')
+replaces=('localui-git')
 source=("git+$url.git")
 sha256sums=('SKIP')
 
 pkgver() {
   cd "$_repo"
-  ( set -o pipefail
-    git describe --long --tags --abbrev=7 2>/dev/null | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g' ||
-    printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)" )
+  # The version is the last v* tag, plus .r<commits>.<hash> when there are commits after it.
+  git describe --long --tags --abbrev=7 --match 'v[0-9]*' |
+    sed -E 's/^v//; s/-([0-9]+)-g([0-9a-f]+)$/.r\1.\2/; s/\.r0\.[0-9a-f]+$//; s/-//g'
 }
 
 check() {
